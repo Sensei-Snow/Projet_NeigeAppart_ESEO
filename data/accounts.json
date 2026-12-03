@@ -1,0 +1,12 @@
+{
+    "name": "Doe",
+    "first_name": "John",
+    "born_date": "01/01/1990",
+    "born_day": "01",
+    "born_month": "01",
+    "born_year": "1990",
+    "address": "123 Main St",
+    "email": "44tutur@gmail.com",
+    "login": "johndoe",
+    "password": "password123"
+}

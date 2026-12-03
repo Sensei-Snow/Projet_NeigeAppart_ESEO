@@ -13,19 +13,19 @@ def create_account(name, first_name, born_date, address, email, login, password)
     born_month = born_date[3:5]
     born_year = born_date[6:10]
 
-    user_data = {
-        "name": name,
-        "first_name": first_name,
-        "born_date": born_date,
-        "born_day": born_day,
-        "born_month": born_month,
-        "born_year": born_year,
-        "address": address,
-        "email": email,
-        "login": login,
-        "password": password
-    }
+    with open("data/accounts.json", "r") as json_file:
+        existing_data = json.load(json_file)
+        existing_data[login] = {
+            "name": name,
+            "first_name": first_name,
+            "born_date": born_date,
+            "born_day": born_day,
+            "born_month": born_month,
+            "born_year": born_year,
+            "address": address,
+            "email": email,
+            "password": password
+        }
 
-    json_str = json.dumps(user_data, indent=4)
     with open("data/accounts.json", "w") as json_file:
-        json_file.write(json_str)
+        json.dump(existing_data, json_file, indent=4)

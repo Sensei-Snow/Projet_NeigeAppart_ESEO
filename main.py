@@ -21,6 +21,9 @@ def main():
             email = input("Votre email : ")
             login = input("Votre identifiant : ")
             password = input("Votre mot de passe : ")
+            if rechercherCompteLogin(login):
+                print("Ce compte existe déjà. Veuillez vous connecter.")
+                break
             create_account(name, first_name, born_date, address, email, login, password)
             break
         elif answer == "2":

@@ -14,8 +14,8 @@ def create_account(name, first_name, born_date, address, email, login, password)
     born_year = born_date[6:10]
 
     with open("data/accounts.json", "r") as json_file:
-        existing_data = json.load(json_file)
-        existing_data[login] = {
+        data = json.load(json_file)
+        data[login] = {
             "name": name,
             "first_name": first_name,
             "born_date": born_date,
@@ -28,4 +28,20 @@ def create_account(name, first_name, born_date, address, email, login, password)
         }
 
     with open("data/accounts.json", "w") as json_file:
-        json.dump(existing_data, json_file, indent=4)
+        json.dump(data, json_file, indent=4)
+
+def rechercherCompteLogin(login):
+    with open("data/accounts.json", "r") as json_file:
+        data = json.load(json_file)
+        if login in data:
+            return True
+        else:
+            return False
+
+def rechercherCompte(login, password):
+    with open("data/accounts.json", "r") as json_file:
+        data = json.load(json_file)
+        if login in data and data[login]["password"] == password:
+            return True
+        else:
+            return False

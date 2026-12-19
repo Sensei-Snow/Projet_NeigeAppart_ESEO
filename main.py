@@ -2,7 +2,7 @@
 file:               main.py
 author:             Arthur RETAILLAUD
 creation_date:      03/12/2026
-update_date:        03/12/2026
+update_date:        19/12/2026
 description:        Fichier principal du projet NeigeAppart
 '''
 
@@ -28,6 +28,7 @@ def main():
             create_account(name, first_name, born_date, address, email, login, password)
             print(f"Bienvenue {first_name} {name} !")
             break
+
         elif answer == "2":
             print("Connexion à votre compte locataire")
             for i in range(3):
@@ -43,9 +44,11 @@ def main():
             else:
                 print("Tentatives de connexion échouées. Veuillez réessayer plus tard.")
             pass
+
         elif answer == "3":
             print("Au revoir et à bientôt !")
             exit()
+
         else:
             print("Choix invalide. Veuillez réessayer.")
 

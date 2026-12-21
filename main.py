@@ -7,6 +7,7 @@ description:        Fichier principal du projet NeigeAppart
 '''
 
 from account import *
+from appartements import *
 
 def main():
     print("\n********************************************************************")
@@ -132,7 +133,39 @@ def main():
             print("Choix invalide. Veuillez réessayer.")
 
     #------------------------------------------------------------------------------------------------------------------- Proposition d'un appartement à louer
-    print("OK")
+    while True:
+        type_appartement = input("\nQuel type d'appartement cherchez-vous ?\n1 - T1\n2 - T2\n3 - T3\n4 - T4\n5 - T5\n")
+
+        if type_appartement == "1":
+            type_appartement = "T1"
+        elif type_appartement == "2":
+            type_appartement = "T2"
+        elif type_appartement == "3":
+            type_appartement = "T3"
+        elif type_appartement == "4":
+            type_appartement = "T4"
+        elif type_appartement == "5":
+            type_appartement = "T5"
+        else:
+            print("Choix invalide. Veuillez réessayer.")
+            continue
+
+        appartements_proposes = proposerAppartements(type_appartement)
+
+        if appartements_proposes.estVide():
+            print(f"Aucun appartement de type {type_appartement} n'est disponible pour le moment.")
+        else:
+            for appartement in appartements_proposes.valeurs:
+                print("\n" + "=" * 60)
+                print(f"{appartement['nom']} (référence : {appartement['id']})")
+                print(f"Adresse : {appartement['numero']} {appartement['adresse']}, {appartement['code_postal']} {appartement['ville']}")
+                print(f"Type : {appartement['type']}")
+                print(f"Expositions : {', '.join(appartement['liste_expositions'])}")
+                print(f"Surface habitable : {appartement['surface_habitable']} m²")
+                print(f"Surface du balcon : {appartement['surface_balcon']} m²")
+                print(f"Capacité maximale : {appartement['capacite_max']} personnes")
+                print(f"Distance de la station : {appartement['distance_station']} km")
+                print(f"Prix : {appartement['prix_basse_saison']} € en basse saison, {appartement['prix_moyenne_saison']} € en moyenne saison, {appartement['prix_haute_saison']} € en haute saison")
 
 if __name__ == "__main__":
     main()

@@ -18,7 +18,6 @@ def proposerAppartements(type_appartement):
 
     for appartement in appartements.values():
         if appartement["type"] == type_appartement:
-            #print(appartement)
             appartements_proposes.empiler(appartement)
 
     return appartements_proposes

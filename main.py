@@ -125,6 +125,8 @@ def main():
 
     #------------------------------------------------------------------------------------------------------------------- Proposition d'un appartement à louer
     while True:
+        #-------------------- Saisie du type d'appartement et affichage
+        # Saisie du type d'appartement recherché
         type_appartement = input("\nQuel type d'appartement cherchez-vous ?\n1 - T1\n2 - T2\n3 - T3\n4 - T4\n5 - T5\n")
 
         if type_appartement == "1":
@@ -141,12 +143,19 @@ def main():
             print("Choix invalide. Veuillez réessayer.")
             continue
 
+        # Enregistrement des appartements
         appartements_proposes = proposerAppartements(type_appartement)
+        id_list = []
 
+        # Vérifiation si des appartements sont disponibles pour le type choisi
         if appartements_proposes.estVide():
             print(f"Aucun appartement de type {type_appartement} n'est disponible pour le moment.")
+
         else:
+            # Affichage des appartements proposés
+            print(f"Voici les appartements de type {type_appartement} disponibles :")
             for appartement in appartements_proposes.valeurs:
+                id_list.append(appartement['id'])
                 print("\n" + "=" * 60)
                 print(f"{appartement['nom']} (référence : {appartement['id']})")
                 print(f"Adresse : {appartement['numero']} {appartement['adresse']}, {appartement['code_postal']} {appartement['ville']}")
@@ -157,6 +166,23 @@ def main():
                 print(f"Capacité maximale : {appartement['capacite_max']} personnes")
                 print(f"Distance de la station : {appartement['distance_station']} km")
                 print(f"Prix : {appartement['prix_basse_saison']} € en basse saison, {appartement['prix_moyenne_saison']} € en moyenne saison, {appartement['prix_haute_saison']} € en haute saison")
+
+        break
+
+    #-------------------- Saisie de l'ID de l'appartement
+    while True:
+        answer  = input("\nEntrez le numéro de référence de l'appartement que vous souhaitez louer : ")
+
+        if answer not in id_list:
+            print("Numéro de référence invalide. Veuillez réessayer.")
+            continue
+
+        if not answer.isdigit():
+            print("Veuillez entrer un numéro de référence valide.")
+            continue
+
+        break
+
 
 if __name__ == "__main__":
     main()

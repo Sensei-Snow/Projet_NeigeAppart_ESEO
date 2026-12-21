@@ -9,7 +9,8 @@ description:        Fichier principal du projet NeigeAppart
 from account import *
 
 def main():
-    print("Bienvenue dans NeigeAppart !")
+    print("\n********************************************************************")
+    print("Bienvenue sur notre site de locations d'appartements à la montagne !\n")
     while True:
         answer = input("Première visite ou connexion à votre compte ?\n1 - Création de compte\n2 - Connexion\n3 - Quitter l'application\n")
 

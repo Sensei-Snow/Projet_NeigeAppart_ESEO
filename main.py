@@ -8,6 +8,7 @@ description:        Fichier principal du projet NeigeAppart
 
 from account import *
 from appartements import *
+from datetime import datetime
 
 def main():
     print("\n********************************************************************")
@@ -32,31 +33,21 @@ def main():
             # Date de naissance
             while True:
                 born_date = input("Votre date de naissance (JJ/MM/AAAA) : ")
-                parties_date = born_date.split("/")
-                if len(parties_date) != 3 or len(parties_date[0]) != 2 or len(parties_date[1]) != 2 or len(parties_date[2]) != 4 or not parties_date[0].isdigit() or not parties_date[1].isdigit() or not parties_date[2].isdigit():
+                try:
+                    date_naissance = datetime.strptime(born_date, "%d/%m/%Y")
+                except ValueError:
                     print("Format invalide. Saisissez une date au format JJ/MM/AAAA.")
                     continue
 
-                annee_actuelle = 2026 ; mois_actuel = 12 ; jour_actuel = 21
-                annee_naissance = int(parties_date[2]) ; mois_naissance = int(parties_date[1]) ; jour_naissance = int(parties_date[0])
-
-                if mois_naissance < 1 or mois_naissance > 12:
+                date_actuelle = datetime.now()
+                if date_naissance > date_actuelle:
                     print("Date de naissance invalide ou non crédible.")
                     continue
 
-                jours_par_mois = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-                if annee_naissance % 400 == 0 or (annee_naissance % 4 == 0 and annee_naissance % 100 != 0):
-                    jours_par_mois[1] = 29
-
-                if jour_naissance < 1 or jour_naissance > jours_par_mois[mois_naissance - 1]:
-                    print("Date de naissance invalide ou non crédible.")
-                    continue
-
-                age = annee_actuelle - annee_naissance
-                if mois_naissance > mois_actuel or (mois_naissance == mois_actuel and jour_naissance > jour_actuel):
+                age = date_actuelle.year - date_naissance.year
+                if (date_actuelle.month, date_actuelle.day) < (date_naissance.month, date_naissance.day):
                     age -= 1
-
-                if annee_naissance < 1900 or annee_naissance > annee_actuelle or age < 0 or age > 120:
+                if age > 120:
                     print("Date de naissance invalide ou non crédible.")
                     continue
 

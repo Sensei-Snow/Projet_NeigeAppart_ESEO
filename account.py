@@ -7,11 +7,13 @@ description:        Fichier pour gérer les comptes utilisateurs
 '''
 
 import json
+from datetime import datetime
 
 def createAccount(name, first_name, born_date, address, email, login, password):
-    born_day = born_date[0:2]
-    born_month = born_date[3:5]
-    born_year = born_date[6:10]
+    birth_date = datetime.strptime(born_date, "%d/%m/%Y")
+    born_day = birth_date.strftime("%d")
+    born_month = birth_date.strftime("%m")
+    born_year = birth_date.strftime("%Y")
 
     with open("data/accounts.json", "r") as json_file:
         data = json.load(json_file)

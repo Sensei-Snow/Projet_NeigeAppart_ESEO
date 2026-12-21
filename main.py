@@ -2,7 +2,7 @@
 file:               main.py
 author:             Arthur RETAILLAUD
 creation_date:      03/12/2026
-update_date:        19/12/2026
+update_date:        21/12/2026
 description:        Fichier principal du projet NeigeAppart
 '''
 

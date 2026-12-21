@@ -2,7 +2,7 @@
 file:               account.py
 author:             Arthur RETAILLAUD
 creation_date:      03/12/2026
-update_date:        03/12/2026
+update_date:        21/12/2026
 description:        Fichier pour gérer les comptes utilisateurs
 '''
 

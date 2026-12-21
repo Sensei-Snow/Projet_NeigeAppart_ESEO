@@ -10,9 +10,9 @@ from account import *
 
 def main():
     print("\n********************************************************************")
-    print("Bienvenue sur notre site de locations d'appartements à la montagne !\n")
+    print("Bienvenue sur notre site de locations d'appartements à la montagne !")
     while True:
-        answer = input("Première visite ou connexion à votre compte ?\n1 - Création de compte\n2 - Connexion\n3 - Quitter l'application\n")
+        answer = input("\nPremière visite ou connexion à votre compte ?\n1 - Création de compte\n2 - Connexion\n3 - Quitter l'application\n")
 
         if answer == "1":
             print("Création d'un compte locataire")
@@ -76,8 +76,11 @@ def main():
 
         elif answer == "2":
             print("Connexion à votre compte locataire")
+            login = input("Saisissez votre identifiant : ")
+            if not rechercherCompteLogin(login):
+                print("Ce compte n'existe pas. Veuillez créer un compte.")
+                continue
             for i in range(3):
-                login = input("Saisissez votre identifiant : ")
                 password = input("Saisissez votre mot de passe : ")
                 if rechercherCompte(login, password):
                     with open("data/accounts.json", "r") as json_file:
@@ -85,7 +88,8 @@ def main():
                     print(f"Bienvenue {data[login]['first_name']} {data[login]['name']} !")
                     break
                 else:
-                    print(f"Identifiant ou mot de passe incorrect. Il reste {2 - i} tentative(s).")
+                    if 2 - i > 0:
+                        print(f"Identifiant ou mot de passe incorrect. Il reste {2 - i} tentative(s).")
             else:
                 print("Tentatives de connexion échouées. Veuillez réessayer plus tard.")
             pass

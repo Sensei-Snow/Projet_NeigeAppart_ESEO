@@ -70,7 +70,7 @@ def main():
             if rechercherCompteLogin(login):
                 print("Ce compte existe déjà. Veuillez vous connecter.")
                 break
-            create_account(name, first_name, born_date, address, email, login, password)
+            createAccount(name, first_name, born_date, address, email, login, password)
             print(f"Bienvenue {first_name} {name} !")
             break
 

@@ -8,7 +8,7 @@ description:        Fichier pour gérer les comptes utilisateurs
 
 import json
 
-def create_account(name, first_name, born_date, address, email, login, password):
+def createAccount(name, first_name, born_date, address, email, login, password):
     born_day = born_date[0:2]
     born_month = born_date[3:5]
     born_year = born_date[6:10]

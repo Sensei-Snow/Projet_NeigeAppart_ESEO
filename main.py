@@ -11,13 +11,24 @@ from account import *
 def main():
     print("\n********************************************************************")
     print("Bienvenue sur notre site de locations d'appartements à la montagne !")
-    while True:
+
+    #------------------------------------------------------------------------------------------------------------------- Création ou connexion à un compte utilisateur
+    connected = False
+
+    while not connected:
         answer = input("\nPremière visite ou connexion à votre compte ?\n1 - Création de compte\n2 - Connexion\n3 - Quitter l'application\n")
 
+        #-------------------- Création d'un compte locataire
         if answer == "1":
             print("Création d'un compte locataire")
+
+            # Nom
             name = input("Votre nom : ")
+
+            # Prénom
             first_name = input("Votre prénom : ")
+
+            # Date de naissance
             while True:
                 born_date = input("Votre date de naissance (JJ/MM/AAAA) : ")
                 parties_date = born_date.split("/")
@@ -25,12 +36,8 @@ def main():
                     print("Format invalide. Saisissez une date au format JJ/MM/AAAA.")
                     continue
 
-                annee_actuelle = 2026
-                mois_actuel = 12
-                jour_actuel = 21
-                annee_naissance = int(parties_date[2])
-                mois_naissance = int(parties_date[1])
-                jour_naissance = int(parties_date[0])
+                annee_actuelle = 2026 ; mois_actuel = 12 ; jour_actuel = 21
+                annee_naissance = int(parties_date[2]) ; mois_naissance = int(parties_date[1]) ; jour_naissance = int(parties_date[0])
 
                 if mois_naissance < 1 or mois_naissance > 12:
                     print("Date de naissance invalide ou non crédible.")
@@ -57,7 +64,10 @@ def main():
                 else:
                     break
 
+            # Adresse
             address = input("Votre adresse : ")
+
+            # Email
             while True:
                 email = input("Votre email : ")
                 parties_email = email.split("@")
@@ -65,41 +75,64 @@ def main():
                     break
                 else:
                     print("Adresse email invalide. Veuillez saisir une adresse au format nom@domaine.fr.")
+
+            # Identifiant
             login = input("Votre identifiant : ")
+
+            # Mot de passe
             password = input("Votre mot de passe : ")
+
+            # Vérification si le compte existe déjà
             if rechercherCompteLogin(login):
                 print("Ce compte existe déjà. Veuillez vous connecter.")
                 break
+
+            # Creation du compte
             createAccount(name, first_name, born_date, address, email, login, password)
             print(f"Bienvenue {first_name} {name} !")
+
             break
 
+        #-------------------- Connexion à un compte locataire
         elif answer == "2":
             print("Connexion à votre compte locataire")
+
+            # Entrée de l'identifiant
             login = input("Saisissez votre identifiant : ")
+
+            # Vérification si le compte existe
             if not rechercherCompteLogin(login):
                 print("Ce compte n'existe pas. Veuillez créer un compte.")
                 continue
+
+            # Entrée du mot de passe (3 essais maximum)
             for i in range(3):
                 password = input("Saisissez votre mot de passe : ")
                 if rechercherCompte(login, password):
                     with open("data/accounts.json", "r") as json_file:
                         data = json.load(json_file)
                     print(f"Bienvenue {data[login]['first_name']} {data[login]['name']} !")
+                    connected = True
+                    id_connected = login
                     break
                 else:
                     if 2 - i > 0:
                         print(f"Identifiant ou mot de passe incorrect. Il reste {2 - i} tentative(s).")
             else:
                 print("Tentatives de connexion échouées. Veuillez réessayer plus tard.")
+
             pass
 
+        #-------------------- Quitter l'application
         elif answer == "3":
             print("Au revoir et à bientôt !")
             exit()
 
         else:
             print("Choix invalide. Veuillez réessayer.")
+
+    #------------------------------------------------------------------------------------------------------------------- Proposition d'un appartement à louer
+    print("OK")
 
 if __name__ == "__main__":
     main()

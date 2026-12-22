@@ -194,6 +194,10 @@ def main():
             start_date_obj = datetime.strptime(start_date, "%d/%m/%Y")
             end_date_obj = datetime.strptime(end_date, "%d/%m/%Y")
 
+            if start_date_obj.weekday() != 5 or end_date_obj.weekday() != 5:
+                print("Les dates de début et de fin doivent être des samedis. Veuillez réessayer.")
+                continue
+
             if start_date_obj >= end_date_obj:
                 print("La date de début doit être antérieure à la date de fin. Veuillez réessayer.")
                 continue

@@ -8,8 +8,20 @@ description:        FICHIER DE TESTS - Tests unitaires pour la proposition d'app
 
 import unittest
 
-from appartement import proposerAppartements
+#------START - Utilisation de l'IA
+'''
+Description :       Permet d'importer les modules nécessaires pour les tests unitaires en gardant les fichiers de tests dans un dossier dédié
+Modèle utilisé :    GPT-6 Luna
+Effort :            Medium
+Date :              22/12/2026
+'''
+import sys
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+#------START - Utilisation de l'IA
+
+from appartement import proposerAppartements
 
 class TestAppartement(unittest.TestCase):
     def testProposerAppartementsMultiples(self):

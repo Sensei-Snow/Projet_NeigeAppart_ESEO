@@ -34,41 +34,15 @@ class TestCompte(unittest.TestCase):
             json.dump(self.comptes, fichier, indent=4)
 
     def testCreerCompte(self):
-        creerCompte(
-            "Dupont",
-            "Jean",
-            "01/01/1990",
-            "1 rue des Alpes",
-            "jean@example.com",
-            "test_unittest",
-            "motdepasse",
-        )
-
+        creerCompte("Dupont", "Jean", "01/01/1990", "1 rue des Alpes", "jean@example.com", "test_unittest", "motdepasse")
         self.assertTrue(rechercherCompteLogin("test_unittest"))
 
     def testCreerCompteErreur(self):
         with self.assertRaises(ValueError):
-            creerCompte(
-                "Dupont",
-                "Jean",
-                "31/02/1990",
-                "1 rue des Alpes",
-                "jean@example.com",
-                "test_date_invalide",
-                "motdepasse",
-            )
+            creerCompte("Dupont", "Jean", "31/02/1990", "1 rue des Alpes", "jean@example.com", "test_date_invalide", "motdepasse")
 
     def testRechercherCompte(self):
-        creerCompte(
-            "Dupont",
-            "Jean",
-            "01/01/1990",
-            "1 rue des Alpes",
-            "jean@example.com",
-            "test_unittest",
-            "motdepasse",
-        )
-
+        creerCompte("Dupont", "Jean", "01/01/1990", "1 rue des Alpes", "jean@example.com", "test_unittest", "motdepasse")
         self.assertTrue(rechercherCompte("test_unittest", "motdepasse"))
         self.assertFalse(rechercherCompte("test_unittest", "incorrect"))
 

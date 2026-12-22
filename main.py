@@ -6,9 +6,10 @@ update_date:        21/12/2026
 description:        Fichier principal du projet NeigeAppart
 '''
 
-from account import *
-from appartements import *
+import json
 from datetime import datetime
+from account import createAccount, rechercherCompte, rechercherCompteLogin
+from appartement import proposerAppartements
 
 def main():
     print("\n********************************************************************")
@@ -77,12 +78,13 @@ def main():
             # Vérification si le compte existe déjà
             if rechercherCompteLogin(login):
                 print("Ce compte existe déjà. Veuillez vous connecter.")
-                break
+                continue
 
             # Creation du compte
             createAccount(name, first_name, born_date, address, email, login, password)
             print(f"Bienvenue {first_name} {name} !")
-
+            connected = True
+            id_connected = login
             break
 
         #-------------------- Connexion à un compte locataire
@@ -113,12 +115,10 @@ def main():
             else:
                 print("Tentatives de connexion échouées. Veuillez réessayer plus tard.")
 
-            pass
-
         #-------------------- Quitter l'application
         elif answer == "3":
             print("Au revoir et à bientôt !")
-            exit()
+            return
 
         else:
             print("Choix invalide. Veuillez réessayer.")
@@ -150,12 +150,13 @@ def main():
         # Vérifiation si des appartements sont disponibles pour le type choisi
         if appartements_proposes.estVide():
             print(f"Aucun appartement de type {type_appartement} n'est disponible pour le moment.")
+            continue
 
         else:
             # Affichage des appartements proposés
             print(f"Voici les appartements de type {type_appartement} disponibles :")
             for appartement in appartements_proposes.valeurs:
-                id_list.append(appartement['id'])
+                id_list.append(str(appartement['id']))
                 print("\n" + "=" * 60)
                 print(f"{appartement['nom']} (référence : {appartement['id']})")
                 print(f"Adresse : {appartement['numero']} {appartement['adresse']}, {appartement['code_postal']} {appartement['ville']}")
@@ -173,12 +174,12 @@ def main():
     while True:
         answer  = input("\nEntrez le numéro de référence de l'appartement que vous souhaitez louer : ")
 
-        if answer not in id_list:
-            print("Numéro de référence invalide. Veuillez réessayer.")
-            continue
-
         if not answer.isdigit():
             print("Veuillez entrer un numéro de référence valide.")
+            continue
+
+        if answer not in id_list:
+            print("Numéro de référence invalide. Veuillez réessayer.")
             continue
 
         break

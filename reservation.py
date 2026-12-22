@@ -7,9 +7,9 @@ description:        Fichier pour gérer les réservations
 '''
 
 import json
-import datetime
+from datetime import datetime
 
-def createReservation(user_id, appartement_id, start_date, end_date):
+def creerReservation(user_id, appartement_id, start_date, end_date):
     in_date = datetime.strptime(start_date, "%d/%m/%Y")
     in_day = in_date.strftime("%d")
     in_month = in_date.strftime("%m")
@@ -25,9 +25,11 @@ def createReservation(user_id, appartement_id, start_date, end_date):
         data[str(len(data) + 1)] = {
             "user_id": user_id,
             "appartement_id": appartement_id,
+            "in_date": start_date,
             "in_day": in_day,
             "in_month": in_month,
             "in_year": in_year,
+            "out_date": end_date,
             "out_day": out_day,
             "out_month": out_month,
             "out_year": out_year

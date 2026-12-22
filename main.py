@@ -10,6 +10,7 @@ import json
 from datetime import datetime
 from account import creerCompte, rechercherCompte, rechercherCompteLogin
 from appartement import proposerAppartements
+from reservation import creerReservation
 
 def main():
     print("\n********************************************************************")
@@ -184,6 +185,49 @@ def main():
 
         break
 
+    #-------------------- Saisie des données de réservation
+    while True:
+        start_date = input("Entrez la date de début de la réservation (JJ/MM/AAAA) : ")
+        end_date = input("Entrez la date de fin de la réservation (JJ/MM/AAAA) : ")
+
+        try:
+            start_date_obj = datetime.strptime(start_date, "%d/%m/%Y")
+            end_date_obj = datetime.strptime(end_date, "%d/%m/%Y")
+
+            if start_date_obj >= end_date_obj:
+                print("La date de début doit être antérieure à la date de fin. Veuillez réessayer.")
+                continue
+
+            with open("data/reservations.json", "r") as json_file:
+                reservations = json.load(json_file)
+
+            conflit_reservation = False
+            for reservation in reservations.values():
+                meme_utilisateur = reservation["user_id"] == id_connected
+                meme_appartement = reservation["appartement_id"] == appartement_num_choice
+                if not meme_utilisateur and not meme_appartement:
+                    continue
+
+                reservation_start = datetime.strptime(reservation["in_date"], "%d/%m/%Y")
+                reservation_end = datetime.strptime(reservation["out_date"], "%d/%m/%Y")
+                if start_date_obj < reservation_end and reservation_start < end_date_obj:
+                    if meme_utilisateur:
+                        print("Vous avez déjà réservé un appartement sur cette période. Veuillez choisir d'autres dates.")
+                    else:
+                        print("Cet appartement est déjà réservé sur cette période. Veuillez choisir d'autres dates.")
+                    conflit_reservation = True
+                    break
+
+            if conflit_reservation:
+                continue
+
+            break
+
+        except ValueError:
+            print("Format de date invalide. Veuillez saisir les dates au format JJ/MM/AAAA.")
+
+    #-------------------- Création de la réservation
+    creerReservation(id_connected, appartement_num_choice, start_date, end_date)
 
 if __name__ == "__main__":
     main()

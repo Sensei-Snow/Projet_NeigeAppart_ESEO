@@ -8,7 +8,7 @@ description:        Fichier pour gérer les appartements
 
 import json
 
-from Pile import Pile
+from lib.Pile import Pile
 
 def proposerAppartements(type_appartement):
     with open("data/appartements.json", "r", encoding="utf-8") as fichier:

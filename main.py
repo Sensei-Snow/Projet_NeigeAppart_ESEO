@@ -11,6 +11,7 @@ from datetime import datetime
 from account import creerCompte, rechercherCompte, rechercherCompteLogin
 from appartement import proposerAppartements
 from reservation import creerReservation
+from utils import calculerPrixReservation
 
 def main():
     print("\n********************************************************************")
@@ -183,6 +184,12 @@ def main():
             print("Numéro de référence invalide. Veuillez réessayer.")
             continue
 
+        appartement_selectionne = None
+        for appartement in appartements_proposes.valeurs:
+            if str(appartement["id"]) == appartement_num_choice:
+                appartement_selectionne = appartement
+                break
+
         break
 
     #-------------------- Saisie des données de réservation
@@ -231,7 +238,10 @@ def main():
             print("Format de date invalide. Veuillez saisir les dates au format JJ/MM/AAAA.")
 
     #-------------------- Création de la réservation
-    creerReservation(id_connected, appartement_num_choice, start_date, end_date)
+    prix_total = calculerPrixReservation(appartement_selectionne, start_date_obj, end_date_obj)
+    print(f"\nPrix total de la réservation : {prix_total} €")
+
+    creerReservation(id_connected, appartement_num_choice, start_date, end_date, prix_total)
 
 if __name__ == "__main__":
     main()

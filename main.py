@@ -19,10 +19,10 @@ def main():
     connected = False
 
     while not connected:
-        answer = input("\nPremière visite ou connexion à votre compte ?\n1 - Création de compte\n2 - Connexion\n3 - Quitter l'application\n")
+        initial_choice = input("\nPremière visite ou connexion à votre compte ?\n1 - Création de compte\n2 - Connexion\n3 - Quitter l'application\n")
 
         #-------------------- Création d'un compte locataire
-        if answer == "1":
+        if initial_choice == "1":
             print("Création d'un compte locataire")
 
             # Nom
@@ -88,7 +88,7 @@ def main():
             break
 
         #-------------------- Connexion à un compte locataire
-        elif answer == "2":
+        elif initial_choice == "2":
             print("Connexion à votre compte locataire")
 
             # Entrée de l'identifiant
@@ -116,7 +116,7 @@ def main():
                 print("Tentatives de connexion échouées. Veuillez réessayer plus tard.")
 
         #-------------------- Quitter l'application
-        elif answer == "3":
+        elif initial_choice == "3":
             print("Au revoir et à bientôt !")
             return
 
@@ -127,34 +127,34 @@ def main():
     while True:
         #-------------------- Saisie du type d'appartement et affichage
         # Saisie du type d'appartement recherché
-        type_appartement = input("\nQuel type d'appartement cherchez-vous ?\n1 - T1\n2 - T2\n3 - T3\n4 - T4\n5 - T5\n")
+        appartement_type_choice = input("\nQuel type d'appartement cherchez-vous ?\n1 - T1\n2 - T2\n3 - T3\n4 - T4\n5 - T5\n")
 
-        if type_appartement == "1":
-            type_appartement = "T1"
-        elif type_appartement == "2":
-            type_appartement = "T2"
-        elif type_appartement == "3":
-            type_appartement = "T3"
-        elif type_appartement == "4":
-            type_appartement = "T4"
-        elif type_appartement == "5":
-            type_appartement = "T5"
+        if appartement_type_choice == "1":
+            appartement_type_choice = "T1"
+        elif appartement_type_choice == "2":
+            appartement_type_choice = "T2"
+        elif appartement_type_choice == "3":
+            appartement_type_choice = "T3"
+        elif appartement_type_choice == "4":
+            appartement_type_choice = "T4"
+        elif appartement_type_choice == "5":
+            appartement_type_choice = "T5"
         else:
             print("Choix invalide. Veuillez réessayer.")
             continue
 
         # Enregistrement des appartements
-        appartements_proposes = proposerAppartements(type_appartement)
+        appartements_proposes = proposerAppartements(appartement_type_choice)
         id_list = []
 
         # Vérifiation si des appartements sont disponibles pour le type choisi
         if appartements_proposes.estVide():
-            print(f"Aucun appartement de type {type_appartement} n'est disponible pour le moment.")
+            print(f"Aucun appartement de type {appartement_type_choice} n'est disponible pour le moment.")
             continue
 
         else:
             # Affichage des appartements proposés
-            print(f"Voici les appartements de type {type_appartement} disponibles :")
+            print(f"Voici les appartements de type {appartement_type_choice} disponibles :")
             for appartement in appartements_proposes.valeurs:
                 id_list.append(str(appartement['id']))
                 print("\n" + "=" * 60)
@@ -172,13 +172,13 @@ def main():
 
     #-------------------- Saisie de l'ID de l'appartement
     while True:
-        answer  = input("\nEntrez le numéro de référence de l'appartement que vous souhaitez louer : ")
+        appartement_num_choice  = input("\nEntrez le numéro de référence de l'appartement que vous souhaitez louer : ")
 
-        if not answer.isdigit():
+        if not appartement_num_choice.isdigit():
             print("Veuillez entrer un numéro de référence valide.")
             continue
 
-        if answer not in id_list:
+        if appartement_num_choice not in id_list:
             print("Numéro de référence invalide. Veuillez réessayer.")
             continue
 

@@ -72,6 +72,11 @@ Projet_NeigeAppart_ESEO/
 
 Les idées, remarques et suggestions sont les bienvenues ! N'hésitez pas à ouvrir une **issue** ! Les **pull request** ne sont pas acceptées pour le moment.
 
+## 🤖 Utilisation de l'intelligence artificielle
+
+L'intelligence artificielle a été utilisée comme assistant de programmation à quelques endroits de ce projet. Les parties concernées sont indiquées dans les commentaires du code avec le tag : 
+<br>`#------START - Utilisation de l'IA`
+
 ## 📄 Licence
 
 Ce projet est distribué sous licence MIT.

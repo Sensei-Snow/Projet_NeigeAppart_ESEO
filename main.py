@@ -8,7 +8,7 @@ description:        Fichier principal du projet NeigeAppart
 
 import json
 from datetime import datetime
-from account import createAccount, rechercherCompte, rechercherCompteLogin
+from account import creerCompte, rechercherCompte, rechercherCompteLogin
 from appartement import proposerAppartements
 
 def main():
@@ -81,7 +81,7 @@ def main():
                 continue
 
             # Creation du compte
-            createAccount(name, first_name, born_date, address, email, login, password)
+            creerCompte(name, first_name, born_date, address, email, login, password)
             print(f"Bienvenue {first_name} {name} !")
             connected = True
             id_connected = login

@@ -9,7 +9,7 @@ description:        Fichier pour gérer les comptes utilisateurs
 import json
 from datetime import datetime
 
-def createAccount(name, first_name, born_date, address, email, login, password):
+def creerCompte(name, first_name, born_date, address, email, login, password):
     birth_date = datetime.strptime(born_date, "%d/%m/%Y")
     born_day = birth_date.strftime("%d")
     born_month = birth_date.strftime("%m")

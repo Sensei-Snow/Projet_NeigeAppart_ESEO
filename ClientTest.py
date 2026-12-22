@@ -8,7 +8,7 @@ description:        FICHIER DE TESTS - Tests unitaires pour les fonctions de cr√
 
 import json
 import unittest
-from account import createAccount, rechercherCompte, rechercherCompteLogin
+from account import creerCompte, rechercherCompte, rechercherCompteLogin
 
 class TestCompte(unittest.TestCase):
     def loadJson(self):
@@ -19,8 +19,8 @@ class TestCompte(unittest.TestCase):
         with open("data/accounts.json", "w") as fichier:
             json.dump(self.comptes, fichier, indent=4)
 
-    def testCreationCompte(self):
-        createAccount(
+    def testCreerCompte(self):
+        creerCompte(
             "Dupont",
             "Jean",
             "01/01/1990",
@@ -32,9 +32,9 @@ class TestCompte(unittest.TestCase):
 
         self.assertTrue(rechercherCompteLogin("test_unittest"))
 
-    def testCreationCompteDateNaissanceInvalide(self):
+    def testCreerCompteErreur(self):
         with self.assertRaises(ValueError):
-            createAccount(
+            creerCompte(
                 "Dupont",
                 "Jean",
                 "31/02/1990",
@@ -44,8 +44,8 @@ class TestCompte(unittest.TestCase):
                 "motdepasse",
             )
 
-    def testConnexionCompte(self):
-        createAccount(
+    def testRechercherCompte(self):
+        creerCompte(
             "Dupont",
             "Jean",
             "01/01/1990",
@@ -58,7 +58,7 @@ class TestCompte(unittest.TestCase):
         self.assertTrue(rechercherCompte("test_unittest", "motdepasse"))
         self.assertFalse(rechercherCompte("test_unittest", "incorrect"))
 
-    def testConnexionCompteIdentifiantsErrones(self):
+    def testRechercherCompteErreur(self):
         self.assertFalse(rechercherCompte("login_inexistant", "motdepasse"))
         self.assertFalse(rechercherCompte("test_unittest", "incorrect"))
 
